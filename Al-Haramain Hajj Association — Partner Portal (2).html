@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al-Haramain Hajj & Umrah Association — Partner Portal</title>
+  <style>
+    /* Design tokens for dark slate, emerald, and gold theme */
+    :root {
+      --bg: #081015;
+      --card: #101e26;
+      --surface: rgba(255, 255, 255, 0.035);
+      --accent: #d4af37;
+      --accent-soft: rgba(212, 175, 55, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --border: rgba(212, 175, 55, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #132833 0%, var(--bg) 78%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #e6c555, #9f7c19);
+      color: #081015;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 11px;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .status-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .status-pill.active {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    /* Pages / Views */
+    .page-view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    /* Card Styling */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.42);
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #0e1a22;
+      overflow: hidden;
+    }
+
+    .hero-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8, 16, 21, 0.96) 10%, rgba(8, 16, 21, 0.2) 65%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 18px;
+    }
+
+    .project-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .hero-overlay h2 {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .hero-overlay p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    .center-text {
+      text-align: center;
+    }
+
+    /* Association & Payout Summary Block */
+    .info-panel {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .info-panel-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .verified-tag {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+    }
+
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12.5px;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .detail-label {
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .detail-value {
+      color: var(--text);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Payout Highlight Strip */
+    .payout-banner {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .payout-metric {
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.12), rgba(212, 175, 55, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: left;
+    }
+
+    .payout-metric.gold {
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.14), rgba(255, 255, 255, 0.02));
+      border-color: var(--border);
+    }
+
+    .payout-metric span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .payout-metric strong {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+
+    .payout-metric.gold strong {
+      color: var(--accent);
+    }
+
+    .payout-metric small {
+      display: block;
+      font-size: 10.5px;
+      color: #d1d5db;
+      margin-top: 3px;
+    }
+
+    .prompt-text {
+      font-size: 14px;
+      color: #e5e7eb;
+      margin-bottom: 16px;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #e5c349, #c49b27);
+      color: #081015;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.28);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-emerald {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.25);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--muted);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    .btn-copy {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    /* Payment Box */
+    .amount-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 28px;
+      font-weight: 800;
+      padding: 10px 26px;
+      border-radius: 14px;
+      margin: 12px 0;
+    }
+
+    .scanner-panel {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      animation: fadeIn 0.25s ease;
+    }
+
+    .scanner-panel.visible {
+      display: block;
+    }
+
+    .scanner-instruction {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .qr-box {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 16px;
+      width: 185px;
+      height: 185px;
+      margin: 0 auto 14px;
+      display: grid;
+      place-items: center;
+    }
+
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .upi-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .upi-chip {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.07);
+      padding: 7px 12px;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .utr-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(0, 0, 0, 0.28);
+      color: #ffffff;
+      font-size: 14px;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .utr-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Active Dashboard Stats & Tasks */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 12px;
+      padding: 11px 6px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 15px;
+      color: var(--emerald);
+    }
+
+    .stat-box span {
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      margin-bottom: 9px;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    .task-item small {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .badge-status {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      padding: 4px 8px 12px;
+      line-height: 1.5;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">AH</div>
+        <div>
+          <h1>Al-Haramain Hajj Association</h1>
+          <span>Mecca Project • Partner Operations</span>
+        </div>
+      </div>
+      <div class="status-pill" id="statusPill">Step 1 of 2</div>
+    </header>
+
+    <!-- PAGE 1: WELCOME / ASSOCIATION & PAYOUT OVERVIEW -->
+    <section class="page-view active" id="pageStart">
+      <div class="card">
+        <div class="hero-image-wrap">
+          <img
+            id="heroImg"
+            src="mecca-project.jpg"
+            alt="Mecca Project — Al-Haramain Hajj & Umrah Association"
+          />
+          <div class="hero-overlay">
+            <div class="project-tag">Authorized Pilgrim Facilitation Program</div>
+            <h2>Mecca Project — Field & Client Desk</h2>
+            <p>Operated by Al-Haramain Hajj & Umrah Welfare Association (India)</p>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <!-- Total Client Payout Highlight -->
+          <div class="payout-banner">
+            <div class="payout-metric">
+              <span>Total Client Payout</span>
+              <strong>₹18,45,000</strong>
+              <small>148 Pilgrim Accounts Settled</small>
+            </div>
+            <div class="payout-metric gold">
+              <span>Per Client Commission</span>
+              <strong>₹12,500</strong>
+              <small>Direct Bank / UPI Settlement</small>
+            </div>
+          </div>
+
+          <!-- Hajj Association Company Details -->
+          <div class="info-panel">
+            <div class="info-panel-title">
+              <span>Association Profile</span>
+              <span class="verified-tag">● Registered Body</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Association Name</span>
+              <span class="detail-value">Al-Haramain Hajj & Umrah Services Pvt. Ltd.</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Reg. & HGO Code</span>
+              <span class="detail-value">HGO-IN/2026/MH-4092</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Head Office</span>
+              <span class="detail-value">2nd Floor, Baitul Aman Complex, Colaba, Mumbai</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Payout Cycle</span>
+              <span class="detail-value">Every Tuesday & Friday (T+1 Verification)</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Support Desk</span>
+              <span class="detail-value">+91 22-4890-7710 • desk@alharamainhajj.in</span>
+            </div>
+          </div>
+
+          <p class="prompt-text">
+            Activate your coordinator workspace under <strong>Al-Haramain Hajj Association</strong> to log pilgrim files and track client payouts.
+          </p>
+
+          <button class="btn-primary" type="button" id="startBtn">
+            ▶ Start & Activate Partner Portal
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: PAY ₹1 TO START DASHBOARD -->
+    <section class="page-view" id="pagePayment">
+      <div class="card">
+        <div class="card-body center-text">
+          <div class="project-tag">Portal Activation & ID Verification</div>
+          <h2 style="font-size: 20px; margin-top: 4px;">Pay ₹1 to Start Your Dashboard</h2>
+          <p style="font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.45;">
+            One-time coordinator onboarding & biometric/KYC desk setup fee for <strong>Al-Haramain Hajj & Umrah Services</strong>.
+          </p>
+
+          <div class="amount-badge">₹1.00</div>
+
+          <div class="info-panel" style="margin-bottom: 14px;">
+            <div class="detail-row">
+              <span class="detail-label">Beneficiary Organization</span>
+              <span class="detail-value">Al-Haramain Hajj Association</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Eligible Payout Tier</span>
+              <span class="detail-value" style="color: var(--emerald);">₹12,500 / Verified Pilgrim</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Pool Payout Disbursed</span>
+              <span class="detail-value">₹18,45,000 (FY 2026)</span>
+            </div>
+          </div>
+
+          <!-- Clicking this shows the QR scanner and UPI ID -->
+          <button type="button" id="upiPayBtn" class="btn-primary">
+            Pay ₹1 via UPI App
+          </button>
+
+          <!-- Scanner & UPI ID panel revealed on click -->
+          <div class="scanner-panel" id="scannerPanel">
+            <p class="scanner-instruction" id="scannerMessage">
+              Pay ₹1.00 on this scanner or UPI ID (miij390@okaxis).
+            </p>
+
+            <div class="qr-box">
+              <img id="upiQrImg" src="" alt="Scan UPI QR to Pay ₹1" />
+            </div>
+
+            <div class="upi-row">
+              <div class="upi-chip" id="upiDisplay">UPI ID: miij390@okaxis</div>
+              <button class="btn-copy" type="button" id="copyUpiBtn">Copy</button>
+            </div>
+          </div>
+
+          <input
+            type="text"
+            id="utrInput"
+            class="utr-input"
+            placeholder="Enter 12-digit UPI Ref / UTR No. (Optional)"
+            maxlength="20"
+          />
+
+          <button class="btn-emerald" type="button" id="unlockBtn">
+            ✓ I Have Paid ₹1 — Open Dashboard
+          </button>
+
+          <button class="btn-secondary" type="button" id="backBtn">
+            ← Back to Association Overview
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: UNLOCKED ACTIVE DASHBOARD -->
+    <section class="page-view" id="pageDashboard">
+      <div class="card">
+        <div class="card-body">
+          <div class="center-text">
+            <div class="project-tag" style="color: var(--emerald);">● Verified Partner Active</div>
+            <h2 style="font-size: 19px; margin: 4px 0 4px;">Mecca Project Workspace</h2>
+            <p style="font-size: 12px; color: var(--muted); margin-bottom: 14px;">
+              Al-Haramain Hajj & Umrah Services Pvt. Ltd. • ID: AHA-8841
+            </p>
+          </div>
+
+          <!-- Payout Summary Cards -->
+          <div class="payout-banner">
+            <div class="payout-metric">
+              <span>Total Client Payout</span>
+              <strong>₹18,45,000</strong>
+              <small>Association Pool Paid</small>
+            </div>
+            <div class="payout-metric gold">
+              <span>Your Pending Payout</span>
+              <strong>₹37,500</strong>
+              <small>3 Approved Pilgrim Files</small>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <strong>Active</strong>
+              <span>Desk Status</span>
+            </div>
+            <div class="stat-box">
+              <strong id="timerDisplay">00:00</strong>
+              <span>Session Timer</span>
+            </div>
+            <div class="stat-box">
+              <strong>₹1 Paid</strong>
+              <span>KYC Verified</span>
+            </div>
+          </div>
+
+          <!-- Association & Payout Ledger -->
+          <div class="info-panel">
+            <div class="info-panel-title">
+              <span>Client Payout Breakdown</span>
+              <span class="verified-tag">Next Payout: Tue</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Hajj Group Package (Tier A)</span>
+              <span class="detail-value">₹15,000 / Client</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Umrah Executive Package</span>
+              <span class="detail-value">₹10,000 / Client</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Last Batch Settled</span>
+              <span class="detail-value" style="color: var(--emerald);">₹2,12,500 (17 Clients)</span>
+            </div>
+          </div>
+
+          <!-- Active Tasks -->
+          <div class="task-item">
+            <div>
+              <strong>1. Pilgrim Consultation & Face-to-Face Log</strong>
+              <small>Record applicant family details & departure city</small>
+            </div>
+            <span class="badge-status">Ready</span>
+          </div>
+          <div class="task-item">
+            <div>
+              <strong>2. Passport & Nusuk Document Verification</strong>
+              <small>Upload biometric & vaccination compliance checklist</small>
+            </div>
+            <span class="badge-status">Ready</span>
+          </div>
+          <div class="task-item">
+            <div>
+              <strong>3. Client Payout Claim & Daily Report</strong>
+              <small>Submit verified pilgrim IDs for Tuesday settlement</small>
+            </div>
+            <span class="badge-status">Ready</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Al-Haramain Hajj & Umrah Services Pvt. Ltd. • Reg. No. HGO-IN/2026/MH-4092<br />
+      All client payouts are processed post-document verification.
+    </div>
+  </div>
+
+  <script>
+    // === CONFIGURE YOUR UPI DETAILS HERE ===
+    const UPI_ID = "miij390@okaxis";
+    const PAYEE_NAME = "Al-Haramain Hajj Association";
+    const AMOUNT = "1.00";
+    // =======================================
+
+    let seconds = 0;
+    let timerInterval = null;
+
+    /**
+     * Populates the UPI QR code image and instruction labels using the configured UPI parameters.
+     */
+    function refreshPaymentDetails() {
+      try {
+        const upiUrl = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${encodeURIComponent(AMOUNT)}&cu=INR&tn=${encodeURIComponent("Hajj Association Portal Activation")}`;
+        const upiDisplay = document.getElementById("upiDisplay");
+        const scannerMessage = document.getElementById("scannerMessage");
+        const upiQrImg = document.getElementById("upiQrImg");
+
+        if (upiDisplay) upiDisplay.textContent = `UPI ID: ${UPI_ID}`;
+        if (scannerMessage) {
+          scannerMessage.textContent = `Pay ₹${AMOUNT} on this scanner or UPI ID (${UPI_ID}).`;
+        }
+        if (upiQrImg) {
+          upiQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUrl)}`;
+        }
+      } catch (err) {
+        // Safely handle any DOM update issues
+      }
+    }
+
+    /**
+     * Reveals the QR code scanner and UPI ID panel.
+     */
+    function showScannerAndUpi() {
+      refreshPaymentDetails();
+      const panel = document.getElementById("scannerPanel");
+      if (panel) panel.classList.add("visible");
+    }
+
+    /**
+     * Copies the UPI ID to clipboard using document.execCommand('copy') with navigator fallback
+     * so it works reliably inside sandboxed iframes.
+     */
+    function copyUpiId() {
+      const btn = document.getElementById("copyUpiBtn");
+      const markCopied = () => {
+        if (!btn) return;
+        btn.textContent = "Copied";
+        setTimeout(() => {
+          btn.textContent = "Copy";
+        }, 1500);
+      };
+
+      try {
+        const tempInput = document.createElement("input");
+        tempInput.value = UPI_ID;
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999);
+        const ok = document.execCommand("copy");
+        document.body.removeChild(tempInput);
+
+        if (ok) {
+          markCopied();
+          return;
+        }
+      } catch (err) {
+        // Fall through to navigator.clipboard
+      }
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+        navigator.clipboard.writeText(UPI_ID).then(markCopied).catch(() => {});
+      }
+    }
+
+    /**
+     * Switches the active page view by toggling the .active class.
+     */
+    function showPage(pageId) {
+      document.querySelectorAll(".page-view").forEach(el => el.classList.remove("active"));
+      const target = document.getElementById(pageId);
+      if (target) target.classList.add("active");
+    }
+
+    /**
+     * Navigates from Page 1 (Overview) to Page 2 (₹1 Activation Payment).
+     */
+    function goToPaymentPage() {
+      const panel = document.getElementById("scannerPanel");
+      if (panel) panel.classList.remove("visible");
+      showPage("pagePayment");
+
+      const pill = document.getElementById("statusPill");
+      if (pill) {
+        pill.textContent = "Step 2: Pay ₹1";
+        pill.classList.remove("active");
+      }
+    }
+
+    /**
+     * Navigates from Page 2 back to Page 1 (Association Overview).
+     */
+    function goBackToStart() {
+      showPage("pageStart");
+      const pill = document.getElementById("statusPill");
+      if (pill) {
+        pill.textContent = "Step 1 of 2";
+        pill.classList.remove("active");
+      }
+    }
+
+    /**
+     * Unlocks Page 3 (Active Workspace Dashboard) and starts the live session timer.
+     */
+    function unlockDashboard() {
+      showPage("pageDashboard");
+      const pill = document.getElementById("statusPill");
+      if (pill) {
+        pill.textContent = "Active";
+        pill.classList.add("active");
+      }
+
+      if (!timerInterval) {
+        timerInterval = setInterval(() => {
+          seconds++;
+          const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
+          const secs = String(seconds % 60).padStart(2, "0");
+          const timerDisplay = document.getElementById("timerDisplay");
+          if (timerDisplay) timerDisplay.textContent = `${mins}:${secs}`;
+        }, 1000);
+      }
+    }
+
+    /**
+     * Binds all UI events cleanly on DOMContentLoaded for sandboxed preview compatibility.
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      const heroImg = document.getElementById("heroImg");
+      if (heroImg) {
+        heroImg.addEventListener("error", () => {
+          const fallbackUrl = "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=900&q=80";
+          if (heroImg.src !== fallbackUrl) {
+            heroImg.src = fallbackUrl;
+          }
+        });
+      }
+
+      refreshPaymentDetails();
+
+      const startBtn = document.getElementById("startBtn");
+      const upiPayBtn = document.getElementById("upiPayBtn");
+      const copyUpiBtn = document.getElementById("copyUpiBtn");
+      const unlockBtn = document.getElementById("unlockBtn");
+      const backBtn = document.getElementById("backBtn");
+
+      if (startBtn) startBtn.addEventListener("click", goToPaymentPage);
+      if (upiPayBtn) upiPayBtn.addEventListener("click", showScannerAndUpi);
+      if (copyUpiBtn) copyUpiBtn.addEventListener("click", copyUpiId);
+      if (unlockBtn) unlockBtn.addEventListener("click", unlockDashboard);
+      if (backBtn) backBtn.addEventListener("click", goBackToStart);
+    });
+  </script>
+
+</body>
+</html>
